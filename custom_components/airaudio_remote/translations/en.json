@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose an Android device",
+        "description": "Select the device running both the official Home Assistant Companion app and AirAudio Remote. Each Companion device must have a unique name.",
+        "data": {
+          "target": "Companion device"
+        }
+      },
+      "pair": {
+        "title": "Pair with {device}",
+        "description": "Enter **{code}** in AirAudio Remote on this Android device. Tap **準備配對** there, then continue here within five minutes. Enable notification access on Android to control playback.",
+        "data": {}
+      },
+      "confirm": {
+        "title": "Confirm this device",
+        "description": "Enter the four digits now shown by AirAudio Remote. No digits? Check the device, time and code, then select resend. This name defaults to the Companion registration and can be edited.",
+        "data": {
+          "proof": "Four-digit confirmation",
+          "name": "Remote name",
+          "resend": "Resend confirmation instead",
+          "speakers": "Receiver speakers (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not send via Companion. Check the device registration.",
+      "invalid_proof": "Incorrect confirmation. Check the code on Android.",
+      "invalid_name": "Enter a remote name.",
+      "invalid_speaker": "Choose an existing player. AirAudio remotes cannot be receivers."
+    },
+    "abort": {
+      "no_devices": "No available Android device. Check Companion sign-in, notification service and unique device names. Already paired devices are excluded.",
+      "already_configured": "This device is already paired.",
+      "expired": "Pairing expired. Start again.",
+      "missing": "The selected device is no longer available."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Receiver volume",
+        "description": "Choose HA players for this remote. Reorder or clear the list at any time. This controls receiver volume without changing AirAudio destinations.",
+        "data": {
+          "speakers": "Receiver speakers (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_speaker": "Choose an existing player. AirAudio remotes cannot be receivers."
+    }
+  }
+}

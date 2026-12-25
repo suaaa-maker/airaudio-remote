@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "選擇 Android 裝置",
+        "description": "選擇已安裝官方 HA Companion 和 AirAudio Remote 的裝置。多台裝置請在 Companion 設定不同的裝置名稱。",
+        "data": {
+          "target": "Companion 裝置"
+        }
+      },
+      "pair": {
+        "title": "配對 {device}",
+        "description": "請在該裝置的 AirAudio Remote 輸入 **{code}**，按「準備配對」，再回到此頁按下一步。請在 5 分鐘內完成。控制播放器需開啟 Android 通知存取權。",
+        "data": {}
+      },
+      "confirm": {
+        "title": "確認控制的是這台裝置",
+        "description": "請填入 AirAudio Remote 畫面上的 4 位數字。沒看到時，請核對裝置、系統時間與配對碼，再勾選「重新傳送」送出。名稱預設沿用 Companion 的登記名稱，這裡可以修改。",
+        "data": {
+          "proof": "4 位確認碼",
+          "name": "遙控器名稱",
+          "resend": "重新傳送確認碼（這次免填）",
+          "speakers": "接收端喇叭（選填）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "無法經由 Companion 傳送，請檢查裝置登記。",
+      "invalid_proof": "確認碼有誤，請查看 Android 上的數字。",
+      "invalid_name": "請填寫遙控器名稱。",
+      "invalid_speaker": "請選擇現有播放器，不能加入 AirAudio 遙控器。"
+    },
+    "abort": {
+      "no_devices": "沒有可用裝置。請確認 Android 已登入官方 Companion、通知服務可用，而且裝置名稱沒有重複。已配對的裝置不會列出。",
+      "already_configured": "這台裝置已配對。",
+      "expired": "配對已逾時或超過嘗試次數，請重新開始。",
+      "missing": "找不到剛才選擇的裝置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "接收端音量",
+        "description": "選擇要放入此遙控面板的 HA 播放器，可調整順序或全部清空。只會控制接收端音量，不會變更 AirAudio 的串流目的地。",
+        "data": {
+          "speakers": "接收端喇叭（選填）"
+        }
+      }
+    },
+    "error": {
+      "invalid_speaker": "請選擇現有播放器，不能加入 AirAudio 遙控器。"
+    }
+  }
+}

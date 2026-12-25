@@ -1,0 +1,21 @@
+{
+  "domain": "airaudio_remote",
+  "name": "AirAudio Remote",
+  "after_dependencies": [
+    "mobile_app"
+  ],
+  "codeowners": [
+    "@suaaa-maker"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "panel_custom",
+    "notify"
+  ],
+  "documentation": "https://github.com/suaaa-maker/airaudio-remote#readme",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/suaaa-maker/airaudio-remote/issues",
+  "version": "0.5.0"
+}
