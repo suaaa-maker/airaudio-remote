@@ -10,7 +10,7 @@
       },
       "pair": {
         "title": "Pair with {device}",
-        "description": "Enter **{code}** in AirAudio Remote on this Android device. Tap **準備配對** there, then continue here within five minutes. Enable notification access on Android to control playback.",
+        "description": "Enter **{code}** in AirAudio Remote on Android. Tap **Prepare pairing** below the code field, then continue here. Finish within five minutes. Enable notification access on Android for playback controls.",
         "data": {}
       },
       "confirm": {
