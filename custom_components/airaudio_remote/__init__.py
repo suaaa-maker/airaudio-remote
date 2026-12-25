@@ -5,8 +5,11 @@ from pathlib import Path
 from homeassistant.components import frontend, panel_custom
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import Platform
+from homeassistant.helpers import config_validation as cv
 
 from .transport import DOMAIN
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PATH = "airaudio-remote"
 URL = "/airaudio_remote_static/panel.js"

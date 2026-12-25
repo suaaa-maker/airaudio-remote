@@ -4,14 +4,18 @@
   "after_dependencies": [
     "mobile_app"
   ],
+  "categories": [
+    "media_entertainment.speakers_audio"
+  ],
   "codeowners": [
     "@suaaa-maker"
   ],
   "config_flow": true,
   "dependencies": [
     "frontend",
-    "panel_custom",
-    "notify"
+    "http",
+    "notify",
+    "panel_custom"
   ],
   "documentation": "https://github.com/suaaa-maker/airaudio-remote#readme",
   "integration_type": "hub",
