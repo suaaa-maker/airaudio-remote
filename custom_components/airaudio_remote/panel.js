@@ -44,8 +44,8 @@ class AirAudioRemotePanel extends HTMLElement {
       this.t("沒有可用的遙控器，請確認 HA 配對與權限。","No remotes. Check pairing and access.") :
       !active ? this.t("請選擇要控制的 Android 裝置。","Select an Android device.") :
       !this.ready ? this.t("Companion 通知服務無法使用。","Companion notification service unavailable.") :
-      this.t("請在裝置上啟動串流。百分比為指定音量，沒有即時回報。",
-        "Start streaming on Android. Percentages are presets. No live readback.");
+      this.t("未啟動串流也能控制目前的播放器。串流音量百分比是預設值，沒有即時回報。",
+        "Playback controls work without an AirAudio stream. Stream volume percentages are presets, not live readings.");
     this.shadowRoot.querySelectorAll("[data-key]").forEach(b => b.disabled = this.pending || !this.ready);
     this.find("#remote-id").textContent = active?.entity_id || "";
     this.find("#remote-id").hidden = !active;

@@ -6,14 +6,20 @@ Control AirAudio stream volume, Android playback and local mute from Home Assist
 
 [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=suaaa-maker&repository=airaudio-remote&category=integration) · [Report an issue](https://github.com/suaaa-maker/airaudio-remote/issues)
 
+## Android playback without streaming
+
+**You can control the current Android player from Home Assistant even when AirAudio is not streaming.** After pairing, grant the bridge notification access and start a song or video in a compatible Android app. Open **AirAudio Remote → Current player** in Home Assistant to play, pause, skip back or skip ahead. A paused player can resume while its media session is still available. Each app decides which commands it supports.
+
+Only the AirAudio stream volume and stop controls require an active AirAudio stream. Muting the Android device also works independently.
+
 ## Setup
 
 1. Download AirAudio Remote through HACS and restart Home Assistant. If the link does not open, add https://github.com/suaaa-maker/airaudio-remote as a custom repository of type **Integration** in HACS.
-2. On Android 10 or later, sign in to the official Home Assistant Companion app. Each device needs a unique Companion name. Install AirAudio and the test bridge on the same device. Only grant notification access to software you trust. Pairing does not require a long-lived token.
+2. On Android 10 or later, sign in to the official Home Assistant Companion app. Each device needs a unique Companion name. Install the test bridge on that device. For streaming, also install AirAudio. Only grant notification access to software you trust. Pairing does not require a long-lived token.
 3. In Home Assistant, go to **Settings → Devices & services → Add integration → AirAudio Remote** and choose the Companion device.
 4. Enter the 12-digit code in the Android bridge and tap **Prepare pairing**. On older or Chinese-language builds, this is the button directly below the code field.
 5. Continue in Home Assistant, then enter the four digits displayed on Android. Complete pairing within five minutes.
-6. Start streaming in AirAudio on Android, then open **AirAudio Remote** in the Home Assistant sidebar. Optional receiver controls affect the speaker’s current source. The slider is hidden when no volume is reported.
+6. Open **AirAudio Remote** in the Home Assistant sidebar. To stream to speakers, start streaming manually in AirAudio on Android. Optional receiver controls affect the speaker’s current source. The slider is hidden when no volume is reported.
 
 The panel follows your Home Assistant profile language. Android bridge 0.4.1 follows the Android language separately. Both use Traditional Chinese for Chinese locales and English otherwise. Bridge 0.4 is Chinese only.
 
@@ -33,13 +39,19 @@ This repository's Home Assistant integration is licensed under the [GNU General 
 
 [在 HACS 開啟](https://my.home-assistant.io/redirect/hacs_repository/?owner=suaaa-maker&repository=airaudio-remote&category=integration) · [回報問題](https://github.com/suaaa-maker/airaudio-remote/issues)
 
+## 不開串流也能遙控 Android 播放器
+
+**即使沒有啟動 AirAudio 串流，也能從 HA 控制 Android 目前的播放器。** 完成配對並授予橋接程式通知存取權後，先在 Android 的播放 App 播放一首歌或一段影片，再到 HA 側欄「AirAudio Remote → 目前的播放器」，就能使用播放、暫停、上一首和下一首。暫停後只要 App 仍保留媒體工作階段，就能繼續播放。可用按鍵取決於播放 App。
+
+本機靜音也能獨立使用。只有調整 AirAudio 串流總音量及停止串流，才需要先啟動串流。
+
 ## 安裝
 
 1. 使用已安裝 HACS 的 Home Assistant 開啟上方連結，確認來源後按「下載」。若連結無法開啟，在 HACS 右上選單的「自訂儲存庫」加入 https://github.com/suaaa-maker/airaudio-remote ，類別選「整合」，再下載 AirAudio Remote。
 2. 重啟 Home Assistant。前往「設定 → 裝置與服務 → 新增整合」，搜尋 AirAudio Remote。
-3. 同一台 Android 10 以上的裝置需有 AirAudio、已登入的官方 HA Companion，以及 AirAudio Remote 橋接 APK（目前限既有測試者）。只對信任的 APK 授予通知存取權，此權限可存取敏感資訊。一般配對免填 HA 網址和長期權杖。
+3. 在同一台 Android 10 以上的裝置登入官方 HA Companion，並安裝 AirAudio Remote 橋接 APK（目前限既有測試者）。需要串流時再安裝 AirAudio。只對信任的 APK 授予通知存取權，此權限可存取敏感資訊。一般配對免填 HA 網址和長期權杖。
 4. 在 HA 選擇裝置。把 HA 的 12 位配對碼輸入橋接程式，按「準備配對」，回 HA 按下一步，再把 Android 顯示的 4 位確認碼填回 HA。請在五分鐘內完成。每台 Companion 裝置請使用不同名稱。
-5. 打開 HA 側欄 AirAudio Remote。串流請從 Android 手動啟動。可在整合設定挑選 HA 已有的喇叭，直接調整接收端會影響它當下的音源。沒有音量回報時不顯示滑桿。
+5. 打開 HA 側欄 AirAudio Remote。若要串流至喇叭，請在 Android 上手動啟動 AirAudio 串流。可在整合設定挑選 HA 已有的喇叭，直接調整接收端會影響它當下的音源。沒有音量回報時不顯示滑桿。
 
 ## 更新與移除
 
