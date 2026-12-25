@@ -1,5 +1,9 @@
-"""Send commands without claiming a playback or volume readback."""
-from homeassistant.components.media_player import MediaPlayerEntity, MediaPlayerEntityFeature as F
+"""Use the last dispatched command as an estimate, without Android feedback."""
+from homeassistant.components.media_player import (
+    MediaPlayerEntity,
+    MediaPlayerEntityFeature as F,
+    MediaPlayerState,
+)
 from homeassistant.helpers.device_registry import DeviceInfo
 
 from .speakers import resolve
@@ -12,12 +16,15 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class Remote(MediaPlayerEntity):
     _attr_has_entity_name = True
+    _attr_assumed_state = True
+    _attr_state = MediaPlayerState.IDLE
     _attr_name = None
     _attr_icon = "mdi:cast-audio"
     _attr_supported_features = (
         F.VOLUME_STEP | F.VOLUME_SET | F.VOLUME_MUTE | F.PREVIOUS_TRACK |
         F.PLAY | F.PAUSE | F.NEXT_TRACK | F.STOP
     )
+
     @property
     def extra_state_attributes(self):
         return {"airaudio_remote": True, "airaudio_speakers": resolve(self.hass, self._entry.options)}
@@ -42,6 +49,22 @@ class Remote(MediaPlayerEntity):
 
     async def _send(self, action, value=0):
         await send(self.hass, self._entry.unique_id, self._entry.data["secret"], action, value)
+
+        # Only update after Companion accepted the request. Stream stop does
+        # not pause the source player and must not change its play/pause toggle.
+        if action == "play":
+            self._attr_state = MediaPlayerState.PLAYING
+        elif action == "pause":
+            self._attr_state = MediaPlayerState.PAUSED
+        elif action in ("mute", "unmute"):
+            self._attr_is_volume_muted = action == "mute"
+        elif action == "set":
+            self._attr_volume_level = value / 100
+        elif action in ("up", "down"):
+            self._attr_volume_level = None
+        else:
+            return
+        self.async_write_ha_state()
 
     async def async_volume_up(self):
         await self._send("up")

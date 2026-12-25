@@ -31,7 +31,7 @@ async def async_setup_entry(hass, entry):
             await panel_custom.async_register_panel(
                 hass, frontend_url_path=PATH, webcomponent_name="airaudio-remote-panel",
                 sidebar_icon="mdi:cast-audio", sidebar_title="AirAudio Remote",
-                module_url=URL + "?v=0.5.2", require_admin=False,
+                module_url=URL + "?v=0.5.3", require_admin=False,
             )
         try:
             await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

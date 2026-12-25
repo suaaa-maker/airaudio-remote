@@ -23,9 +23,13 @@ Only the AirAudio stream volume and stop controls require an active AirAudio str
 
 The panel follows your Home Assistant profile language. Android bridge 0.4.1 follows the Android language separately. Both use Traditional Chinese for Chinese locales and English otherwise. Bridge 0.4 is Chinese only.
 
+## Native media controls
+
+Select the media player belonging to the paired AirAudio Remote device on your dashboard. The remote starts idle. Press Play once to enable the full transport controls, even if Android is already playing. Combined play/pause buttons follow the last play or pause command sent by HA. Playback, mute and volume are estimates. If you change playback directly on Android, use the separate Play or Pause button in the sidebar to resync. Stop ends the AirAudio stream only.
+
 ## Updates and removal
 
-Use HACS to update. Back up manual installations first. For removal, delete the paired entries, remove the integration in HACS and restart Home Assistant. Unpair the Android bridge separately. The remote may report an unknown state because commands go through Companion without playback feedback. Keep pairing codes, credentials and HA backups private.
+Use HACS to update. Back up manual installations first. For removal, delete the paired entries, remove the integration in HACS and restart Home Assistant. Unpair the Android bridge separately. Keep pairing codes, credentials and HA backups private.
 
 ## License
 
@@ -52,6 +56,10 @@ This repository's Home Assistant integration is licensed under the [GNU General 
 3. 在同一台 Android 10 以上的裝置登入官方 HA Companion，並安裝 AirAudio Remote 橋接 APK（目前限既有測試者）。需要串流時再安裝 AirAudio。只對信任的 APK 授予通知存取權，此權限可存取敏感資訊。一般配對免填 HA 網址和長期權杖。
 4. 在 HA 選擇裝置。把 HA 的 12 位配對碼輸入橋接程式，按「準備配對」，回 HA 按下一步，再把 Android 顯示的 4 位確認碼填回 HA。請在五分鐘內完成。每台 Companion 裝置請使用不同名稱。
 5. 打開 HA 側欄 AirAudio Remote。若要串流至喇叭，請在 Android 上手動啟動 AirAudio 串流。可在整合設定挑選 HA 已有的喇叭，直接調整接收端會影響它當下的音源。沒有音量回報時不顯示滑桿。
+
+## 原生播放器與其他面板
+
+儀表板請選取 AirAudio Remote 配對裝置下的媒體播放器。初始顯示「待命」，即使 Android 已經在播放，也可先按一次播放，讓原生介面顯示完整控制鍵。播放／暫停共用鍵依 HA 上次送出的播放或暫停指令切換。播放、靜音和音量都是推估值。若直接在 Android 操作後不同步，可在側欄按獨立的播放或暫停鍵校正。停止鍵只會停止 AirAudio 串流。
 
 ## 更新與移除
 
